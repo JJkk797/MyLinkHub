@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Link Hub</title>
+
+  <!-- 👇 Tab Icon -->
+  <link rel="icon" type="image/png" href="https://sdmntprwestus2.oaiusercontent.com/files/00000000-eed4-61f8-bf57-fae6c2be6fd3/raw?se=2025-09-02T00%3A52%3A46Z&sp=r&sv=2024-08-04&sr=b&scid=f16ad4ee-2e0e-5399-b33a-6e28f994d389&skoid=7399a3a4-0259-4d43-bcd6-a56ceeb4c28b&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-01T17%3A15%3A01Z&ske=2025-09-02T17%3A15%3A01Z&sks=b&skv=2024-08-04&sig=vias84/8jLpUPKsjGyJOgJoVTr99dZ%2BAF%2BXWc0nOiwk%3D">
+
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* BODY */
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111, #1a1a2e);
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      animation: fadeIn 1.2s ease-in-out;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Galaxy background */
+    canvas#galaxy {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    /* Clock */
+    #clock {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      font-size: 1rem;
+      color: #9f7aea;
+      font-weight: bold;
+      text-shadow: 0 0 10px #7a5af5;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: slideDown 1.2s ease-out;
+      z-index: 2;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .logo-title img {
+      width: 70px;
+      border-radius: 50%;
+    }
+
+    .logo-title h1 {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .logo-title p {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    /* SECTIONS */
+    .section {
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1.2s ease forwards;
+      z-index: 2;
+    }
+
+    .section:nth-child(2) { animation-delay: 0.3s; }
+    .section:nth-child(3) { animation-delay: 0.6s; }
+    .section:nth-child(4) { animation-delay: 0.9s; }
+    .section:nth-child(5) { animation-delay: 1.2s; }
+
+    .section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #9f7aea;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 5px;
+    }
+
+    /* LINK BOXES */
+    .link-box {
+      background: #1a1a1a;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      color: #f0f0f0;
+      transition: transform 0.2s ease, box-shadow 0.3s ease, background 0.2s ease;
+    }
+
+    .link-box:hover {
+      background: #2a2a2a;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 20px rgba(159, 122, 234, 0.8);
+      animation: pulse 0.6s ease-in-out;
+    }
+
+    .link-box.disabled {
+      background: #333;
+      color: #777;
+      cursor: not-allowed;
+      pointer-events: none;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* NOTE */
+    .note {
+      font-size: 0.8rem;
+      color: #ffcc00;
+      margin-top: 8px;
+    }
+
+    /* DUCK */
+    footer {
+      width: 100%;
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+      margin-top: auto;
+      position: relative;
+      height: 80px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .duck {
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      font-size: 2rem;
+      transform: scaleX(1);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideDown { from { transform: translateY(-30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes fadeInUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes pulse { 0% { box-shadow: 0 0 10px rgba(159, 122, 234, 0.6); } 50% { box-shadow: 0 0 20px rgba(159, 122, 234, 1); } 100% { box-shadow: 0 0 10px rgba(159, 122, 234, 0.6); } }
+  </style>
+</head>
+<body>
+  <canvas id="galaxy"></canvas>
+  <div id="clock"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-title">
+      <img src="https://sdmntprwestus2.oaiusercontent.com/files/00000000-eed4-61f8-bf57-fae6c2be6fd3/raw?se=2025-09-02T00%3A52%3A46Z&sp=r&sv=2024-08-04&sr=b&scid=f16ad4ee-2e0e-5399-b33a-6e28f994d389&skoid=7399a3a4-0259-4d43-bcd6-a56ceeb4c28b&sktid=a48cca56-e6da-484e-a814-9c849652bcb3&skt=2025-09-01T17%3A15%3A01Z&ske=2025-09-02T17%3A15%3A01Z&sks=b&skv=2024-08-04&sig=vias84/8jLpUPKsjGyJOgJoVTr99dZ%2BAF%2BXWc0nOiwk%3D" alt="Logo">
+      <div>
+        <h1>My Link Hub</h1>
+        <p>All my important links in one place</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- TWITCH -->
+  <div class="section">
+    <h2>Twitch</h2>
+    <a href="https://twitch.tv/@JJkk1499047" class="link-box disabled" target="_blank"><span>My Twitch Channel</span><span>▶</span></a>
+    <a href="https://twitch.tv/YOUR_BACKUP" class="link-box disabled" target="_blank"><span>Backup Channel</span><span>▶</span></a>
+  </div>
+
+  <!-- YOUTUBE -->
+  <div class="section">
+    <h2>YouTube</h2>
+    <a href="https://youtube.com/@YOURCHANNEL" class="link-box disabled" target="_blank"><span>Main Channel</span><span>▶</span></a>
+    <a href="https://youtube.com/@YOURCLIPS" class="link-box disabled" target="_blank"><span>Clips</span><span>▶</span></a>
+    <a href="#" class="link-box disabled"><span>Second Channel (Coming Soon)</span><span>❌</span></a>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="section">
+    <h2>Social</h2>
+    <a href="https://twitter.com/YOUR_USERNAME" class="link-box" target="_blank"><span>Twitter</span><span>🐦</span></a>
+    <a href="#" class="link-box disabled"><span>Instagram (no)</span><span>❌</span></a>
+    <a href="https://discord.gg/YOUR_SERVER" class="link-box disabled" target="_blank"><span>Discord</span><span>💬</span></a>
+  </div>
+
+  <!-- MERCH -->
+  <div class="section">
+    <h2>Merch</h2>
+    <a href="https://YOURSHOPLINK.com" class="link-box disabled" target="_blank"><span>Official Shop</span><span>🛒</span></a>
+    <p class="note">⚠️ Only buy from the official store.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p style="margin-top:50px; font-size:0.8rem; color:#777;">© 2025 My Link Hub • Built with ❤️</p>
+    <div class="duck">🦆</div>
+  </footer>
+
+  <!-- THREE.JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // Scene
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("galaxy"), alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    // Lights
+    const ambientLight = new THREE.AmbientLight(0x404040, 1.5);
+    const pointLight = new THREE.PointLight(0xffffff, 2, 200);
+    pointLight.position.set(20, 30, 50);
+    scene.add(ambientLight, pointLight);
+
+    // Cubes
+    const cubes = [], velocities = [];
+    for (let i = 0; i < 150; i++) {
+      const geo = new THREE.BoxGeometry(3, 3, 3);
+      const mat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(`hsl(${Math.random()*360},100%,50%)`),
+        metalness: 0.8,
+        roughness: 0.2,
+        transparent: true,
+        opacity: 0.7,
+        emissive: 0x222222,
+        emissiveIntensity: 0.8
+      });
+      const cube = new THREE.Mesh(geo, mat);
+      cube.position.set((Math.random()-0.5)*200, (Math.random()-0.5)*200, (Math.random()-0.5)*200);
+      scene.add(cube);
+      cubes.push(cube);
+      velocities.push(new THREE.Vector3((Math.random()-0.5)*0.2, (Math.random()-0.5)*0.2, (Math.random()-0.5)*0.2));
+    }
+
+    camera.position.z = 120;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      cubes.forEach((cube, i) => {
+        cube.rotation.x += 0.01;
+        cube.rotation.y += 0.01;
+        cube.position.add(velocities[i]);
+        ["x","y","z"].forEach(axis=>{
+          if (cube.position[axis] > 100 || cube.position[axis] < -100) velocities[i][axis]*=-1;
+        });
+        let hsl = {}; cube.material.color.getHSL(hsl);
+        hsl.h = (hsl.h + 0.002) % 1;
+        cube.material.color.setHSL(hsl.h, 1, 0.6);
+      });
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Resize fix
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Clock
+    function updateClock() {
+      document.getElementById("clock").textContent = new Date().toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000); updateClock();
+
+    // Duck
+    const duck = document.querySelector(".duck");
+    let duckX = 0, duckDir = 7, time = 0;
+    function moveDuck() {
+      time += 0.05;
+      duckX += duckDir * 2;
+      const bobY = Math.sin(time*2) * 5;
+      duck.style.left = duckX + "px";
+      duck.style.bottom = (5 + bobY) + "px";
+      if (duckX > window.innerWidth - 50) {
+        duckDir = -1; duck.style.transform = "scaleX(1)";
+      }
+      if (duckX < 0) {
+        duckDir = 1; duck.style.transform = "scaleX(-1)";
+      }
+      requestAnimationFrame(moveDuck);
+    }
+    moveDuck();
+  </script>
+</body>
+</html>
